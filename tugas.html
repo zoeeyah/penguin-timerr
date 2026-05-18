@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penguin Timer - Focus Study Theme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #E3F2FD;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            background-color: #E3F2FD;
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .logo-text h1 {
+            color: #0D47A1;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            color: #1976D2;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-nav {
+            background: white;
+            color: #0D47A1;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .btn-nav:hover {
+            background: #F5F5F5;
+        }
+
+        /* --- TABS NAVIGATION --- */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn-tab {
+            background: white;
+            color: #1976D2;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .btn-tab.active {
+            background: white;
+            color: #0D47A1;
+            box-shadow: inset 0 0 0 2px #0D47A1;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* --- KARTU MOTIVASI --- */
+        .motivation-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .star-icon {
+            width: 50px;
+            height: 50px;
+            background: #1976D2;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .motivation-card h3 {
+            color: #1976D2;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .divider {
+            width: 40px;
+            height: 3px;
+            background: #1976D2;
+            margin-bottom: 20px;
+            border-radius: 2px;
+        }
+
+        .quote-container {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .penguin-bottom-img {
+            width: 140px;
+            height: auto;
+            margin-top: 15px;
+        }
+
+        /* --- AREA TIMER --- */
+        .timer-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .main-penguin-img {
+            width: 130px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .countdown {
+            font-size: 96px;
+            font-weight: 700;
+            color: #1976D2;
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .timer-controls {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .timer-controls button {
+            background: none;
+            border: none;
+            color: #1976D2;
+            font-size: 36px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .timer-controls button:hover {
+            color: #0D47A1;
+            transform: scale(1.1);
+        }
+
+        /* --- TO DO LIST --- */
+        .todo-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .todo-card h3 {
+            color: #1976D2;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .todo-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .todo-input-group input {
+            flex: 1;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            outline: none;
+        }
+
+        .btn-add {
+            background: #1976D2;
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .todo-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            /* --- TAMBAHAN KODE BARU --- */
+    max-height: 250px; /* Batas tinggi kotak list sebelum memunculkan scroll */
+    overflow-y: auto;  /* Memunculkan scroll vertical otomatis jika list penuh */
+    padding-right: 5px; /* Memberi sedikit jarak antara list dan batang scroll */
+}
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .todo-item.checked {
+            background-color: #E3F2FD;
+            border-color: #BBDEFB;
+        }
+
+        .todo-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .todo-item.checked .todo-left {
+            text-decoration: line-through;
+            color: #555;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #9E9E9E;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            color: #1976D2;
+        }
+
+        /* --- MODAL SYSTEM (POP-UP) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: white;
+            width: 90%;
+            max-width: 650px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            border-top: 4px solid #1976D2; /* Garis merah atas sesuai gambar bapak pomodoro */
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            border-bottom: 1px solid #EEEEEE;
+        }
+
+        .modal-header h2 {
+            color: #1976D2;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .btn-close-modal {
+            background: none;
+            border: none;
+            color: #1976D2;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        /* Tampilan Form Custom Timer */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #1976D2;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #D1D1D1;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .modal-footer {
+            padding: 15px 25px;
+            background: #FAFAFA;
+            display: flex;
+            justify-content: flex-end;
+            border-top: 1px solid #EEEEEE;
+        }
+
+        .btn-save {
+            background: #1976D2;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-save:hover {
+            background: #1976D2;
+        }
+
+        /* Tampilan Teks Penjelasan Pomodoro */
+        .info-title {
+            color: #1976D2;
+            font-weight: 700;
+            font-size: 15px;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .info-desc {
+            color: #5D4037;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .info-list {
+            padding-left: 20px;
+            color: #5D4037;
+            font-size: 14px;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .info-list li {
+            margin-bottom: 5px;
+        }
+
+        .highlight-text {
+            font-weight: 700;
+            color: #1976D2;
+            margin-top: 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        /* --- KUSTOMISASI SCROLLBAR UNTUK TO DO LIST --- */
+/* 1. Mengatur lebar area scrollbar */
+.todo-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* 2. Mengatur latar belakang lintasan scrollbar (Track) */
+.todo-list::-webkit-scrollbar-track {
+    background: #E3F2FD; /* Biru sangat muda (sama seperti background body) */
+    border-radius: 10px;
+}
+
+/* 3. Mengatur warna batang penggeser (Thumb) */
+.todo-list::-webkit-scrollbar-thumb {
+    background: #1976D2; /* Biru solid tema utama */
+    border-radius: 10px;
+}
+
+/* 4. Efek saat kursor diarahkan ke batang scrollbar */
+.todo-list::-webkit-scrollbar-thumb:hover {
+    background: #0D47A1; /* Biru yang lebih gelap saat di-hover */
+}
+
+        @media (max-width: 900px) {
+            .main-content { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <svg viewBox="0 0 64 64" width="40" height="40">
+                        <circle cx="32" cy="32" r="30" fill="#303F9F"/>
+                        <ellipse cx="32" cy="34" rx="20" ry="24" fill="#212121"/>
+                        <ellipse cx="32" cy="36" rx="15" ry="20" fill="#FFFFFF"/>
+                        <polygon points="32,28 28,34 36,34" fill="#FFC107"/>
+                        <circle cx="25" cy="24" r="3" fill="#212121"/>
+                        <circle cx="39" cy="24" r="3" fill="#212121"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Penguin Timer</h1>
+                    <p>Focus Study Theme</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="openModal('modal-custom')">CUSTOM TIMER</button>
+                <button class="btn-nav" onclick="openModal('modal-info')">WHAT IS POMODORO?</button>
+            </div>
+        </header>
+
+        <div class="tabs-container">
+            <button class="btn-tab active" id="tab-pomodoro" onclick="switchTab('pomodoro')">POMODORO</button>
+            <button class="btn-tab" id="tab-short" onclick="switchTab('short')">SHORT BREAK</button>
+            <button class="btn-tab" id="tab-long" onclick="switchTab('long')">LONG BREAK</button>
+        </div>
+
+        <div class="main-content">
+            <div class="motivation-card">
+                <div class="star-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h3>Quote For You!</h3>
+                <div class="divider"></div>
+                <div class="quote-container">“Belajar sedikit setiap hari lebih baik daripada tidak sama sekali.”</div>
+                <svg class="penguin-bottom-img" viewBox="0 0 64 64" width="120">
+                    <ellipse cx="32" cy="36" rx="22" ry="24" fill="#212121"/>
+                    <ellipse cx="32" cy="38" rx="17" ry="20" fill="#FFFFFF"/>
+                    <circle cx="24" cy="28" r="2.5" fill="#212121"/>
+                    <circle cx="40" cy="28" r="2.5" fill="#212121"/>
+                    <polygon points="32,31 28,36 36,36" fill="#FFB300"/>
+                </svg>
+            </div>
+
+            <div class="timer-section">
+                <svg class="main-penguin-img" viewBox="0 0 64 64">
+                    <ellipse cx="32" cy="34" rx="20" ry="24" fill="#212121"/>
+                    <ellipse cx="32" cy="36" rx="15" ry="20" fill="#FFFFFF"/>
+                    <polygon points="32,27 27,33 37,33" fill="#FFC107"/>
+                    <circle cx="25" cy="24" r="3" fill="#212121"/>
+                    <circle cx="39" cy="24" r="3" fill="#212121"/>
+                </svg>
+                <div class="countdown" id="timer-display">00:25:00</div>
+                <div class="timer-controls">
+                    <button onclick="resetTimer()"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button id="btn-play" onclick="toggleTimer()"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </div>
+
+            <div class="todo-card">
+                <h3>To Do List Belajar</h3>
+                <div class="todo-input-group">
+                    <input type="text" id="todo-input" placeholder="Tambah tugas belajar...">
+                    <button class="btn-add" onclick="addTodo()">Tambah</button>
+                </div>
+                <ul class="todo-list" id="todo-list-container">
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-custom">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>Enter Custom Timer</h2>
+                <button class="btn-close-modal" onclick="closeModal('modal-custom')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Pomodoro</label>
+                    <input type="number" id="input-pomodoro" value="25">
+                </div>
+                <div class="form-group">
+                    <label>Short Break</label>
+                    <input type="number" id="input-short" value="5">
+                </div>
+                <div class="form-group">
+                    <label>Long Break</label>
+                    <input type="number" id="input-long" value="15">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-save" onclick="saveCustomTimes()">SAVE</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-info">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>What is Pomodoro Timer?</h2>
+                <button class="btn-close-modal" onclick="closeModal('modal-info')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-title">Online Pomodoro Timer</div>
+                <div class="info-desc">Penguin Timer adalah pengatur waktu pomodoro berulang yang dapat disesuaikan dan mudah digunakan untuk meningkatkan efisiensi anda.</div>
+
+                <div class="info-title">About Pomodoro Technique</div>
+                <div class="info-desc">Teknik Pomodoro adalah metode manajemen waktu yang dikembangkan oleh Francesco Cirillo pada akhir tahun 1980-an. Teknik ini menggunakan pengatur waktu untuk membagi pekerjaan menjadi serangkaian interval yang dipisahkan oleh waktu istirahat. Teknik Pomodoro meningkatkan produktivitas dengan mengambil istirahat singkat yang terjadwal secara teratur.</div>
+
+                <div class="info-title">How to use Pomodoro</div>
+                <ul class="info-list">
+                    <li>Tentukan tugas yang akan dilakukan, atur timer selama 25 menit untuk satu sesi "Pomodoro"</li>
+                    <li>Kerjakan tugas hingga penghitung waktu selesai.</li>
+                    <li>Setelah penghitung waktu selesai, beri tanda centang pada daftar tugas.</li>
+                    <li>Istirahatlah sejenak selama 5 menit.</li>
+                    <li>Setelah empat sesi "Pomodoro", istirahatlah sejenak.</li>
+                    <li>Ulangi langkah 1</li>
+                    <li>Gunakan pengatur waktu khusus untuk menyesuaikan pengatur waktu dan klik tombol segarkan di samping tombol putar untuk mengubah waktu.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data internal timer default (dalam menit)
+        let timerSettings = {
+            pomodoro: 25,
+            short: 5,
+            long: 15
+        };
+
+        let currentMode = 'pomodoro'; 
+        let countdownInterval;
+        let totalSeconds = timerSettings[currentMode] * 60;
+        let isRunning = false;
+
+        const timerDisplay = document.getElementById('timer-display');
+        const playBtn = document.getElementById('btn-play');
+
+        // Fungsi Membuka & Menutup Pop-Up Modal
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Menyimpan Pengaturan Waktu Kustom Dari Modal
+        function saveCustomTimes() {
+            const pVal = parseInt(document.getElementById('input-pomodoro').value) || 25;
+            const sVal = parseInt(document.getElementById('input-short').value) || 5;
+            const lVal = parseInt(document.getElementById('input-long').value) || 15;
+
+            timerSettings.pomodoro = pVal;
+            timerSettings.short = sVal;
+            timerSettings.long = lVal;
+
+            closeModal('modal-custom');
+            resetTimer(); 
+        }
+
+        // Mengatur perpindahan tab navigasi atas
+        function switchTab(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.btn-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(`tab-${mode}`).classList.add('active');
+            resetTimer();
+        }
+
+        function updateDisplay() {
+            let hrs = Math.floor(totalSeconds / 3600);
+            let mins = Math.floor((totalSeconds % 3600) / 60);
+            let secs = totalSeconds % 60;
+            timerDisplay.textContent = `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+        }
+
+        function toggleTimer() {
+            if (isRunning) {
+                clearInterval(countdownInterval);
+                playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                isRunning = false;
+            } else {
+                isRunning = true;
+                playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                countdownInterval = setInterval(() => {
+                    if (totalSeconds > 0) {
+                        totalSeconds--;
+                        updateDisplay();
+                    } else {
+                        clearInterval(countdownInterval);
+                        alert("Waktu Habis!");
+                        resetTimer();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(countdownInterval);
+            isRunning = false;
+            playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            totalSeconds = timerSettings[currentMode] * 60;
+            updateDisplay();
+        }
+
+        function addTodo() {
+            const input = document.getElementById('todo-input');
+            if (input.value.trim() === "") return;
+            const li = document.createElement('li');
+            li.className = 'todo-item';
+            li.innerHTML = `<label class="todo-left"><input type="checkbox" onchange="toggleCheck(this)"> <span>${input.value}</span></label><button class="btn-delete" onclick="this.closest('li').remove()"><i class="fa-regular fa-trash-can"></i></button>`;
+            document.getElementById('todo-list-container').appendChild(li);
+            input.value = "";
+        }
+
+        function toggleCheck(checkbox) {
+            checkbox.closest('.todo-item').classList.toggle('checked', checkbox.checked);
+        }
+
+        // Inisialisasi tampilan awal
+        updateDisplay();
+
+        
+    </script>
+</body>
+</html>
